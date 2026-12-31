@@ -11,10 +11,10 @@ const centers = {
   CONGELADOS: 1550,
 };
 
-export function CategoryArt({ category }) {
+export function CategoryArt({ category, className = "categoryArt" }) {
   return (
     <svg
-      className="categoryArt"
+      className={className}
       viewBox={`${centers[category] - 100} 742 200 200`}
       aria-hidden="true"
     >

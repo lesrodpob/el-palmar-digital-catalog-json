@@ -1,54 +1,37 @@
 import promoSheet from "./preview/promos-palmar.png";
 import React, { useState, useEffect } from "react";
-import {
-  Beer,
-  Wine,
-  Martini,
-  CupSoda,
-  Snowflake,
-  Package,
-  Bell,
-  GlassWater,
-  Milk,
-  Grape,
-  Citrus,
-  Apple,
-  SprayCan,
-} from "lucide-react";
+import { Package } from "lucide-react";
+import { CategoryArt } from "./preview/MesaProducts.jsx";
 import { resolveProductImage, cacheImageMetadata } from "./images.js";
 const themes = [
-  [/WHISKY/, GlassWater, "#88501b"],
-  [/RON\b/, GlassWater, "#80412d"],
-  [/VODKA/, Milk, "#375783"],
-  [/VINO/, Grape, "#832e52"],
-  [/ESPUMANTE/, Wine, "#806022"],
-  [/LICOR/, Martini, "#354874"],
-  [/CERVEZA/, Beer, "#95510d"],
-  [/AGUA/, GlassWater, "#18758c"],
-  [/JUGO/, Citrus, "#a04416"],
-  [/BEBIDA/, CupSoda, "#11665d"],
-  [/CONGELADO/, Snowflake, "#28648d"],
-  [/LIMPIEZA/, SprayCan, "#206557"],
-  [/ALIMENTO|ABARROTE/, Apple, "#577123"],
+  [/ESPUMANTE/, "ESPUMANTES", "#896124"],
+  [/VINO|ANDICA/, "VINOS", "#833f53"],
+  [/CERVEZA|HEINEKEN/, "CERVEZAS", "#88501b"],
+  [/WHISKY|PISCO|LICOR|VODKA|RON\b/, "LICORES", "#694537"],
+  [/AGUA|JUGO|BEBIDA/, "BEBIDAS", "#206454"],
+  [/CONGELADO|HIELO|HAMBURGUESA/, "CONGELADOS", "#28648d"],
 ];
-export function Artwork({ p, categoryOnly }) {
-  const [, Icon, color] = themes.find(([re]) =>
-    re.test(p.family + " " + p.category),
-  ) || [null, Package, "#275444"];
+export function Artwork({ p }) {
+  const [, category, color] =
+    themes.find(([re]) => re.test(p.category)) ||
+    themes.find(([re]) => re.test(p.family)) ||
+    themes.find(([re]) => re.test(p.name.toUpperCase())) ||
+    [null, null, "#304e3f"];
+  const name =
+    p.brand ||
+    p.name
+      .replace(/^(?:CAJA|DISPLAY|PACK|PROMO)\s+/i, "")
+      .split(" ")
+      .slice(0, 2)
+      .join(" ");
   return (
-    <div className="artwork" style={{ "--ink": color }}>
-      <Bell className="watermark" aria-hidden size={146} />
-      <Icon size={38} strokeWidth={1.4} />
-      <b>
-        {categoryOnly
-          ? p.category
-          : p.brand || p.displayName.split(" ").slice(0, 2).join(" ")}
-      </b>
-      <small>
-        {[p.variant || p.flavor, p.format, p.commercialPresentation]
-          .filter(Boolean)
-          .join(" · ")}
-      </small>
+    <div className="artwork sketch" style={{ "--ink": color }}>
+      {category ? (
+        <CategoryArt category={category} className="sketchIcon" />
+      ) : (
+        <Package className="sketchIcon" strokeWidth={1} />
+      )}
+      <b>{name}</b>
       <small>Referencial</small>
     </div>
   );
@@ -114,7 +97,7 @@ export function Visual({ p, zoom = 1, onResolve, promo }) {
           <image href={promoSheet} width="1854" height="687" />
         </svg>
       ) : (
-        <Artwork p={p} categoryOnly={img.type === "category"} />
+        <Artwork p={p} />
       )}
     </div>
   );

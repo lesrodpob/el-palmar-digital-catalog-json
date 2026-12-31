@@ -384,6 +384,68 @@ footer button {
   }
 }
 
-.choices .packChoices {gap:7px}
-.choices .packChoices b{width:100%}
-.choices .packChoices button[aria-pressed="true"]{background:var(--pine);color:white}
+.choices .packChoices {
+  gap: 7px;
+}
+.choices .packChoices b {
+  width: 100%;
+}
+.choices .packChoices button[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+.visual > .artwork.sketch {
+  container-type: size;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #fffdf7 12%,
+    color-mix(in srgb, var(--ink) 7%, #fffaf1)
+  );
+  padding: 0;
+  gap: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.visual .sketch .sketchIcon {
+  width: 58cqmin;
+  height: 58cqmin;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+.visual .sketch b {
+  font:
+    bold clamp(13px, 7cqmin, 26px)/1.2 Georgia,
+    serif;
+  max-width: 92%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visual .sketch small {
+  margin-top: 3cqmin;
+  font:
+    600 clamp(9px, 4cqmin, 12px) "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@container (max-width: 155px) or (max-height: 155px) {
+  .visual .sketch b {
+    display: none;
+  }
+  .visual .sketch .sketchIcon {
+    width: 72cqmin;
+    height: 72cqmin;
+  }
+}
+@container (max-width: 100px) or (max-height: 100px) {
+  .visual .sketch small {
+    display: none;
+  }
+  .visual .sketch .sketchIcon {
+    width: 90cqmin;
+    height: 90cqmin;
+  }
+}
