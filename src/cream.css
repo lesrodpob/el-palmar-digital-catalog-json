@@ -1,0 +1,303 @@
+:root[data-palette] .app .mast.creamHead {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  gap: clamp(14px, 3vw, 56px);
+  padding: 16px 4%;
+  background: #fffdf6;
+  color: #103f32;
+  border-bottom: 1px solid #eaddc4;
+  justify-content: center;
+}
+.creamHead button {
+  cursor: pointer;
+}
+:root[data-palette] .app .creamHead button.creamLogo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font:
+    900 clamp(21px, 2.15vw, 38px)/1.1 "Segoe UI",
+    sans-serif;
+  color: #123f31;
+  letter-spacing: -0.05em;
+  text-align: left;
+}
+.app .creamHead .creamLogo:first-child svg {
+  width: 2.1em;
+  height: 2em;
+  color: #123f31;
+}
+.creamLogo span {
+  border-left: 1px solid #c1ab78;
+  padding-left: 14px;
+}
+.creamLogo b {
+  font: inherit;
+}
+.creamHead .creamLogo small {
+  font:
+    500 0.54em/1.5 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+}
+.app .main .creamHead .search-wrap {
+  position: relative;
+  top: auto;
+  height: auto;
+  border: none;
+  flex: 1;
+  max-width: 680px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  background: none;
+}
+.main .creamHead .search-wrap > .search-main-icon {
+  display: block;
+  position: absolute;
+  left: 16px;
+  z-index: 1;
+  width: 21px;
+  pointer-events: none;
+}
+:root[data-palette] .app .main .creamHead .search-box input {
+  border: 1px solid #dde2cd;
+  border-radius: 30px;
+  height: 48px;
+  padding: 0 14px 0 47px;
+  font-size: 16px;
+  background: #eef1e5;
+  color: #143e31;
+}
+.creamActions,
+.creamActions .personalTools,
+.creamHead .creamActions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.creamHead .creamActions button {
+  border: none;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 42px;
+  padding: 0;
+  background: none;
+  font:
+    600 15px "Segoe UI",
+    sans-serif;
+}
+.creamHead .personalTools span {
+  display: none;
+}
+.creamHead .personalTools svg {
+  width: 22px;
+  height: 22px;
+}
+:root[data-palette] .app .creamActions button.creamOrder {
+  padding: 0 19px;
+  min-height: 46px;
+  border-radius: 28px;
+  background: #124533;
+  color: white;
+  margin-left: 8px;
+}
+:root[data-palette] .app .mast.creamHead .creamOrder svg {
+  color: white;
+}
+.creamOrder b {
+  background: #ffe5aa;
+  color: #164834;
+  border-radius: 20px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.creamHead .creamActions button:hover {
+  background: #f5e8cf;
+  border-radius: 25px;
+}
+.creamDesign {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+}
+.creamDesign .designTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 3px;
+  padding: 5px;
+  font-size: 0;
+  background: #fff9ed;
+  color: #355343;
+  border: 1px solid #dccba8;
+}
+.creamTiles {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(110deg, #f5e6c9, #fff6e4 49%, #f4e4c6);
+  border-bottom: 1px solid #e2ceab;
+  padding: clamp(16px, 1.8vw, 30px) 5%;
+}
+.creamTiles:before,
+.creamTiles:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 15%;
+  background: url("./preview/frond.svg") left top/cover;
+  opacity: 0.53;
+  z-index: -1;
+  pointer-events: none;
+}
+.creamTiles:after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.creamTiles > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 1330px;
+  margin: auto;
+  gap: 12px;
+}
+.creamTiles button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font:
+    800 clamp(15px, 1.4vw, 22px) "Segoe UI",
+    sans-serif;
+  color: #143e30;
+  letter-spacing: -0.035em;
+}
+.categoryArt {
+  width: min(11vw, 166px);
+  aspect-ratio: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #cf9e49;
+  outline: 3px solid #fffcf3;
+  box-shadow: 0 5px 13px #67481c24;
+  background: radial-gradient(circle at 42% 30%, white, #f4e6c9);
+  transition: transform 0.2s;
+}
+.creamTiles button:hover .categoryArt {
+  transform: translateY(-4px);
+  border-color: #286448;
+}
+.main:has(.creamHead) .topTabs {
+  position: relative;
+}
+.main:has(.creamHead) #products-section {
+  scroll-margin-top: 0;
+}
+@media (max-width: 1040px) {
+  .creamOrder span {
+    display: none;
+  }
+  :root[data-palette] .app .creamActions button.creamOrder {
+    padding: 0 12px;
+    margin-left: 0;
+  }
+  .creamActions,
+  .creamActions .personalTools {
+    gap: 0;
+  }
+}
+@media (max-width: 850px) {
+  :root[data-palette] .app .mast.creamHead {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 4%;
+    gap: 9px 0;
+  }
+  .app .main .creamHead .search-wrap {
+    flex-basis: 100%;
+    max-width: none;
+    order: 3;
+  }
+  :root[data-palette] .app .main .creamHead .search-box input {
+    height: 42px;
+  }
+  .creamTiles > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 5px;
+    max-width: 600px;
+  }
+  .categoryArt {
+    width: min(23vw, 120px);
+  }
+  .creamTiles button {
+    font-size: clamp(13px, 3.65vw, 17px);
+    gap: 6px;
+  }
+  .creamTiles:before,
+  .creamTiles:after {
+    background-size: 190px auto;
+    background-repeat: no-repeat;
+  }
+  .main:has(.creamHead) #products-section {
+    scroll-margin-top: 0;
+  }
+}
+@media (max-width: 540px) {
+  :root[data-palette] .app .creamHead button.creamLogo {
+    font-size: clamp(18px, 5.2vw, 26px);
+    gap: 6px;
+  }
+  .creamLogo span {
+    padding-left: 6px;
+  }
+  .creamLogo b {
+    display: block;
+    white-space: normal;
+    max-width: 6.4em;
+    line-height: 1;
+  }
+  .creamHead .creamLogo small {
+    font-size: clamp(9px, 2.35vw, 12px);
+  }
+  .creamHead .creamActions button {
+    min-width: 34px;
+  }
+  .creamHead .creamActions svg {
+    width: 19px;
+    height: 19px;
+  }
+  :root[data-palette] .app .creamActions button.creamOrder {
+    padding: 0 9px;
+    min-height: 39px;
+  }
+  .creamActions .personalTools button {
+    position: relative;
+  }
+  .creamActions .personalTools b {
+    position: absolute;
+    right: 0;
+    top: -1px;
+    padding: 1px 4px;
+    background: #f5dcac;
+    border-radius: 16px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .app .creamHead .creamLogo:first-child svg {
+    display: none;
+  }
+  .creamLogo span {
+    border: none;
+    padding: 0;
+  }
+}

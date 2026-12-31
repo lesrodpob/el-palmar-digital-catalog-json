@@ -1,0 +1,385 @@
+:root {
+  --pine: #103f32;
+  --forest: #1b5844;
+  --gold: #f3cf81;
+  --paper: #f8f6ef;
+  --line: #dce3db;
+  --radius: 18px;
+  --shade: 0 6px 24px #123b2910;
+  --pad: clamp(14px, 3vw, 48px);
+  --title: Georgia, serif;
+  --size: clamp(24px, 2.5vw, 36px);
+}
+body {
+  background: var(--paper);
+  color: var(--pine);
+}
+button,
+select {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ce8320 !important;
+  outline-offset: 2px;
+}
+.app .sidebar {
+  background: linear-gradient(165deg, var(--pine), #092f26);
+}
+.sidebar .side-item.active {
+  background: var(--gold);
+  color: #123529;
+  font-weight: bold;
+}
+.mast,
+footer,
+.mast button,
+.tiles button,
+.pills,
+.facets,
+.choices > div,
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mast,
+footer {
+  justify-content: space-between;
+  padding: 14px var(--pad);
+  background: var(--pine);
+  color: white;
+}
+.mast button,
+footer button,
+.crumb button,
+.hero button,
+.inspect {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.mast button:first-child {
+  font: bold 29px var(--title);
+  color: #fff5d9;
+}
+.mast small {
+  font: 600 10px Arial;
+  display: block;
+  letter-spacing: 2.6px;
+}
+.mast svg,
+footer svg {
+  color: var(--gold);
+}
+.main .search-wrap {
+  margin: 0;
+  padding: 12px var(--pad);
+  background: white;
+  box-shadow: var(--shade);
+}
+.main .search-box input {
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 12px 18px;
+  font-size: 16px;
+  background: #f6f8f4;
+}
+.main .hero {
+  background: none;
+  margin: 18px auto 0;
+  padding: 0 var(--pad);
+  max-width: 1290px;
+  height: auto;
+}
+.hero button,
+.hero picture {
+  display: block;
+  width: 100%;
+}
+.main .hero img,
+.main .category-banner {
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: var(--radius);
+  max-height: none !important;
+}
+.main .content {
+  max-width: 1290px;
+  margin: auto;
+  padding: 12px var(--pad) 60px;
+}
+.sync {
+  font-size: 12px;
+  color: #506256;
+  text-align: right;
+}
+.discovery h1,
+.discovery h2,
+.main .section-head h2 {
+  font: bold var(--size) var(--title);
+  letter-spacing: -0.6px;
+  margin: 24px 0 14px;
+  color: var(--pine);
+}
+.discovery h2 {
+  font-size: 23px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.tiles button {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 16px 4px;
+  border-radius: 14px;
+  flex-direction: column;
+  color: var(--pine);
+  font-weight: 700;
+}
+.tiles button:nth-child(odd) {
+  background: #e1ece1;
+}
+.pills,
+.facets,
+.choices > div,
+.crumb,
+footer {
+  flex-wrap: wrap;
+}
+.pills button,
+.facets button,
+.choices button,
+.facets select,
+.choices select {
+  border: 1px solid #c8d5ca;
+  background: white;
+  color: var(--pine);
+  border-radius: 22px;
+  padding: 10px 14px;
+  max-width: 100%;
+  min-height: 42px;
+  font-weight: 600;
+}
+.pills button:hover,
+.tiles button:hover,
+.choices button:hover,
+.facets button:hover,
+.choices button:disabled {
+  background: var(--forest);
+  color: white;
+}
+.discovery {
+  margin-bottom: 28px;
+}
+.crumb {
+  margin: 22px 0 14px;
+  font-weight: bold;
+}
+.crumb button {
+  text-decoration: underline;
+}
+.facets {
+  margin-bottom: 12px;
+}
+.facets select {
+  max-width: 185px;
+}
+.main .card.smart {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shade);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-width: 0;
+  gap: 10px;
+}
+.inspect {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.inspect small {
+  color: var(--forest);
+  font-weight: bold;
+}
+.smart .product-info {
+  margin-top: auto;
+  padding: 0;
+  width: 100%;
+}
+.smart .product-info button {
+  min-height: 42px;
+  background: var(--pine);
+  border-radius: 12px;
+}
+.visual,
+.artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.inspect .visual {
+  height: clamp(150px, 14vw, 202px);
+  overflow: hidden;
+  border-radius: 12px;
+}
+.visual img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.visual > small {
+  align-self: end;
+  background: white;
+  z-index: 1;
+}
+.artwork {
+  align-content: center;
+  text-align: center;
+  gap: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 9%, white);
+  color: var(--ink);
+  padding: 6px;
+}
+.artwork b {
+  font: bold clamp(16px, 1.5vw, 23px) var(--title);
+}
+.artwork small {
+  font-size: 11px;
+  color: inherit;
+}
+.artwork .watermark {
+  position: absolute;
+  opacity: 0.055;
+  right: -26px;
+  bottom: -25px;
+  transform: rotate(-22deg);
+}
+.cart-thumb .artwork :is(b, small),
+.promotion-option-image .artwork :is(b, small) {
+  display: none;
+}
+.cart-thumb,
+.promotion-option-image {
+  overflow: hidden;
+}
+.app .product-image-modal {
+  display: block;
+  max-height: 92dvh;
+  height: auto;
+  overflow: auto;
+}
+.app .product-image-modal-stage {
+  height: clamp(145px, 30vh, 350px);
+  min-height: 0;
+  overflow: auto;
+}
+.choices {
+  font-size: 13px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.choices label {
+  display: grid;
+  gap: 4px;
+  max-width: 100%;
+}
+.choices details button {
+  display: block;
+  text-align: left;
+  margin-top: 6px;
+}
+.choices summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+footer {
+  padding-bottom: 110px;
+}
+footer button {
+  text-decoration: underline;
+}
+.skeleton {
+  height: 130px;
+  width: 100%;
+  background: linear-gradient(115deg, #e6ebdf, #fff, #e6ebdf);
+  border-radius: var(--radius);
+}
+@media (max-width: 1000px) {
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .facets select {
+    max-width: 46%;
+  }
+}
+@media (max-width: 650px) {
+  .mast button:first-child {
+    font-size: 23px;
+  }
+  .mast button:last-child {
+    font-size: 12px;
+  }
+  .mast small {
+    font-size: 8px;
+  }
+  .main .hero {
+    padding: 0 6px;
+    margin-top: 8px;
+  }
+  .main .card.smart {
+    padding: 8px;
+  }
+  .inspect {
+    font-size: 12px;
+  }
+  .tiles button {
+    font-size: 12px;
+    padding: 10px 2px;
+  }
+  .pills,
+  .facets {
+    gap: 6px;
+  }
+  .pills button,
+  .facets button,
+  .facets select {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .main .search-box input {
+    font-size: 16px;
+  }
+  .discovery h1 {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

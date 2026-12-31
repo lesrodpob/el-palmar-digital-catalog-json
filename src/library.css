@@ -1,0 +1,179 @@
+.personalTools,
+.personalTools button,
+.smart .heartPin,
+.heartFull,
+.libraryBox header,
+.libraryBox footer,
+.libraryRow,
+.libProduct,
+.rememberOrder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.personalTools button,
+.smart .heartPin,
+.heartFull,
+.libraryBox button,
+.rememberOrder {
+  cursor: pointer;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: #325344;
+  background: #f2f5ee;
+  padding: 10px 14px;
+}
+.personalTools button:hover,
+.libraryBox button:hover,
+.heartFull:hover,
+.rememberOrder:hover {
+  background: #e2ebdf;
+}
+.personalTools b {
+  font-size: 12px;
+}
+.card.smart {
+  position: relative;
+}
+.smart .heartPin {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  background: white;
+  padding: 10px;
+  box-shadow: 0 2px 12px #16372920;
+}
+.smart .heartPin[aria-pressed="true"],
+.heartFull[aria-pressed="true"] {
+  color: #a13e48;
+  background: #fff0ee;
+}
+.heartFull,
+.rememberOrder {
+  margin: 8px auto;
+}
+.libraryBox {
+  margin: auto;
+  width: min(94vw, 550px);
+  max-height: 85dvh;
+  border: 0;
+  border-radius: 22px;
+  background: #fffcf6;
+  color: #315344;
+  padding: 18px;
+}
+.libraryBox[open] {
+  display: flex;
+  flex-direction: column;
+}
+.libraryBox::backdrop {
+  background: #102a23a8;
+}
+body:has(.libraryBox[open]) {
+  overflow: hidden;
+}
+.libraryBox header,
+.libraryBox footer {
+  justify-content: space-between;
+}
+.libraryBox h2 {
+  margin: 0;
+  font:
+    bold 26px Georgia,
+    serif;
+}
+.libraryBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 12px 0;
+}
+.libraryBody p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0 16px;
+}
+.libraryRow {
+  padding: 14px 0;
+  border-top: 1px solid #e8e4d9;
+  font-size: 14px;
+}
+.libraryRow > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.libraryRow small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.libraryBox button.libProduct {
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.libProduct .visual {
+  width: 48px;
+  height: 54px;
+  flex: none;
+  overflow: hidden;
+}
+.libProduct .visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.libraryBox .libAction {
+  background: #486249;
+  color: white;
+}
+.libraryBox .libAction:hover {
+  background: #314e39;
+}
+.libraryBox button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 1000px) {
+  .personalTools span,
+  .main .search-wrap > .search-main-icon {
+    display: none;
+  }
+  .personalTools,
+  .main .search-wrap {
+    gap: 5px;
+  }
+  .personalTools button,
+  .libraryRow button {
+    padding: 10px;
+  }
+  .personalTools button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .main .search-wrap .search-box {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.libProduct .artwork {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.libProduct .artwork b,
+.libProduct .artwork .watermark,
+.libProduct .visual small {
+  display: none;
+}
+.libProduct .artwork svg {
+  width: 26px;
+  height: 26px;
+}

@@ -1,0 +1,1029 @@
+:root[data-palette="salvia"] {
+  --pine: #244c3c;
+  --forest: #416753;
+  --paper: #fafaf4;
+  --mist: #dbe7da;
+  --gold: #eee1bb;
+  --line: #dce4d9;
+}
+:root[data-palette="avena"] {
+  --pine: #304f40;
+  --forest: #52674d;
+  --paper: #fdfaf3;
+  --mist: #f3e8d2;
+  --gold: #ebd3a5;
+  --line: #e7e1d4;
+}
+:root[data-palette="bruma"] {
+  --pine: #254c49;
+  --forest: #3b6861;
+  --paper: #f6faf9;
+  --mist: #d7e8e5;
+  --gold: #e6e8c8;
+  --line: #dce7e6;
+}
+:root:is(
+    [data-palette="salvia"],
+    [data-palette="avena"],
+    [data-palette="bruma"]
+  )
+  .app {
+  --pale: color-mix(in srgb, var(--mist) 53%, white);
+  & .mast,
+  & .main .tiles button:nth-child(odd),
+  & .sidebar,
+  & .cover {
+    background: var(--mist);
+    color: var(--pine);
+  }
+  & .mast button,
+  & .mast svg,
+  & .coverCopy :is(p, span, i),
+  & .side-item,
+  & .side-title,
+  & .side-tag {
+    color: var(--pine);
+  }
+  & .mast .designTrigger {
+    border-color: #22413040;
+  }
+  & .mast .designTrigger[aria-expanded="true"] {
+    background: #ffffffa8;
+  }
+  & .coverCopy button,
+  & .topTabs [aria-current],
+  & .sidebar .side-item:hover,
+  & .main .tiles button:hover {
+    background: var(--forest);
+    color: white;
+  }
+  & .coverArt:after {
+    background: linear-gradient(90deg, var(--mist), transparent 24%);
+  }
+  & .coverBell {
+    color: var(--forest);
+  }
+  & .cart-toggle {
+    background: var(--forest);
+  }
+  & .main .search-box input {
+    background: var(--paper);
+  }
+}
+.app .studioInner {
+  gap: 9px;
+  padding-block: 9px;
+}
+.studio .mix {
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+}
+.studio .swatches {
+  gap: 7px;
+}
+.studio .swatches button {
+  width: 27px;
+  height: 27px;
+  min-height: 27px;
+}
+.swatches button:nth-child(-n + 3) {
+  color: #163f32;
+}
+.studio .conceptRow {
+  width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+}
+.studio .conceptRow strong {
+  white-space: nowrap;
+}
+.studio .mix select {
+  max-width: 185px;
+}
+.concept.season {
+  position: relative;
+  border-radius: var(--radius);
+  isolation: isolate;
+  color: var(--pine);
+  background: var(--mist, #e1ebe0);
+  display: flex;
+  align-items: center;
+}
+.season > img {
+  width: 60%;
+  position: absolute;
+  right: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 46%;
+  mask-image: linear-gradient(90deg, transparent, black 32%);
+  z-index: -1;
+}
+.season.mesa {
+  background: linear-gradient(120deg, var(--mist, #e1ebe0), #fff7df);
+}
+.storePhoto {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 56%;
+  overflow: hidden;
+  border-radius: 14% 0 0 14% / 55% 0 0 55%;
+  box-shadow:
+    -5px 0 #f6e6bc,
+    -7px 0 #bc9959;
+}
+.storePhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: sepia(0.14) saturate(0.88) contrast(1.07);
+}
+.storePhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #ffcd8121, transparent 54%, #14251630);
+  pointer-events: none;
+}
+.mesa .seasonCopy h2 {
+  font-size: clamp(32px, 3.65vw, 58px);
+  letter-spacing: -0.04em;
+}
+.mesa .seasonCopy h2 i {
+  font-size: 1.13em;
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .storePhoto {
+    width: 51%;
+  }
+}
+.season.valle {
+  background: #fff0d9;
+}
+.season.valle > img {
+  width: 70%;
+  object-position: 75% 76%;
+  mask-image: linear-gradient(90deg, transparent, black 44%);
+}
+.seasonCopy {
+  padding: clamp(30px, 3vw, 48px) 5%;
+  width: 53%;
+}
+.season small,
+.deliveryBody small {
+  font:
+    700 11px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.season h2,
+.deliveryBody h2 {
+  font:
+    600 clamp(34px, 4vw, 62px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 17px 0;
+}
+.season h2 i {
+  color: var(--forest);
+  font-weight: 400;
+}
+.season p {
+  max-width: 330px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.seasonCopy > div,
+.season button,
+.deliveryActions,
+.deliveryActions button,
+.deliveryCost,
+.deliveryBody dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.seasonCopy > div {
+  flex-wrap: wrap;
+}
+.season button:first-of-type,
+.deliveryActions button:first-child {
+  border-radius: 30px;
+  padding: 13px 20px;
+  background: var(--pine);
+  color: white;
+  font-weight: 600;
+  justify-content: center;
+}
+.season button + button,
+.deliveryActions button + button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.season button:hover,
+.deliveryActions button:hover {
+  filter: brightness(1.2);
+}
+.concept.routeHero {
+  padding: 34px 4%;
+  gap: 24px;
+  justify-content: space-between;
+  background: linear-gradient(112deg, var(--mist, #e1ebe0), #faf7e9);
+  border: 1px solid var(--line);
+}
+.routeHero h2 {
+  font-size: clamp(27px, 3vw, 43px);
+}
+.routeHero p {
+  margin-bottom: 0;
+  max-width: none;
+}
+.schedule {
+  display: flex;
+  gap: 12px;
+}
+.schedule > div {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  background: #ffffffad;
+  border-radius: 15px;
+  padding: 16px 20px;
+  min-width: 120px;
+}
+.schedule span {
+  font-size: 14px;
+}
+.schedule b {
+  font:
+    600 23px Georgia,
+    serif;
+}
+.deliveryShade {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: grid;
+  place-items: center;
+  background: #152f2699;
+  backdrop-filter: blur(5px);
+  padding: 15px;
+}
+[data-delivery] {
+  width: min(100%, 525px);
+  background: var(--paper);
+  color: var(--pine);
+  border-radius: 25px;
+  position: relative;
+  overflow: auto;
+  max-height: calc(100dvh - 30px);
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 100px #13261c42;
+}
+[data-delivery] button {
+  border: none;
+  color: inherit;
+  background: transparent;
+  font-size: 14px;
+  min-height: 42px;
+}
+[data-delivery] .deliveryClose {
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  width: 42px;
+  background: #fffffff5;
+  box-shadow: 0 3px 13px #14261715;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+[data-delivery] > img {
+  width: 100%;
+  display: block;
+  height: clamp(90px, 18vh, 154px);
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+.deliveryBody {
+  padding: 26px 32px 30px;
+}
+.deliveryBody h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 13px 0 20px;
+}
+.deliveryBody h3 {
+  font:
+    600 20px Georgia,
+    serif;
+  margin: 18px 0 10px;
+}
+.deliveryCost {
+  background: var(--mist, #e3ecdf);
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.deliveryCost svg {
+  flex: none;
+}
+.deliveryCost b {
+  white-space: nowrap;
+}
+.deliveryBody dl {
+  font-size: 15px;
+  margin: 10px 0 22px;
+}
+.deliveryBody dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+.deliveryBody dt {
+  font-weight: 600;
+}
+.deliveryBody dd {
+  margin: 0;
+  text-align: right;
+}
+.deliveryBody ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  gap: 6px;
+  margin: 0 0 24px;
+}
+.deliveryBody li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffffbc;
+  padding: 12px 5px;
+  font-size: 13px;
+}
+.deliveryActions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.panel.deliveryShade {
+  justify-items: end;
+  padding: 0;
+}
+.panel [data-delivery] {
+  border-radius: 22px 0 0 22px;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100%, 430px);
+}
+.panel .deliveryBody {
+  padding-top: 54px;
+}
+.panel .deliveryCost {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+}
+.panel .deliveryCost b {
+  display: block;
+  font:
+    600 36px Georgia,
+    serif;
+  margin-top: 4px;
+}
+.panel .deliveryBody ul {
+  grid-template-columns: 1fr 1fr;
+}
+.panel .deliveryBody li {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+}
+.panel .deliveryActions,
+.breve .deliveryActions {
+  flex-direction: column;
+  align-items: stretch;
+}
+.breve [data-delivery] {
+  width: min(100%, 440px);
+  border-top: 7px solid var(--forest);
+}
+.breve .deliveryBody h2 {
+  font-size: 28px;
+}
+.breve .deliveryBody ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.breve .deliveryBody li {
+  display: flex;
+  align-items: center;
+  background: none;
+  padding: 0 7px 0 0;
+  border: none;
+}
+.breve .deliveryBody li svg {
+  width: 15px;
+}
+@media (max-width: 1050px) {
+  .concept.routeHero {
+    flex-wrap: wrap;
+  }
+  .routeHero > div:first-child {
+    flex: 1;
+    min-width: 270px;
+  }
+  .seasonCopy {
+    width: 59%;
+    padding: 26px 4%;
+  }
+  .seasonCopy p {
+    max-width: 270px;
+  }
+  .seasonCopy > div {
+    gap: 4px;
+  }
+  .seasonCopy button {
+    font-size: 13px;
+  }
+  .seasonCopy button:first-of-type {
+    padding: 12px 15px;
+  }
+  .studio .mix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio .swatches {
+    grid-column: 1/-1;
+  }
+  .studio .mix label {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .studio .mix select {
+    width: 100%;
+    max-width: none;
+  }
+}
+@media (max-width: 700px) {
+  .concept.season {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .season > img,
+  .season.valle > img {
+    width: 100%;
+    height: 58vw;
+    position: relative;
+    mask-image: none;
+    object-position: 65% 54%;
+  }
+  .storePhoto {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.85;
+    border-radius: 0 0 50% 50% / 0 0 10% 10%;
+    box-shadow:
+      0 4px #f6e6bc,
+      0 5px #bc9959;
+  }
+  .mesa .seasonCopy {
+    padding-top: 24px;
+  }
+  .mesa .seasonCopy h2 br {
+    display: none;
+  }
+  .mesa .seasonCopy h2 i {
+    margin-left: 0.2em;
+  }
+  .mesa .seasonCopy h2 {
+    font-size: clamp(22px, 6.8vw, 36px);
+  }
+  .season.valle > img {
+    object-position: 60% 73%;
+    height: clamp(130px, 46vw, 205px);
+  }
+  .seasonCopy {
+    width: 100%;
+    padding: 19px 6%;
+  }
+  .season h2 {
+    font-size: clamp(31px, 8.5vw, 42px);
+    margin: 12px 0;
+  }
+  .season p {
+    max-width: 350px;
+    font-size: 14px;
+    margin-bottom: 13px;
+  }
+  .season small {
+    font-size: 10px;
+  }
+  .seasonCopy button {
+    font-size: 12px;
+  }
+  .concept.routeHero {
+    gap: 10px;
+    padding: 22px 5%;
+  }
+  .routeHero > div:first-child {
+    min-width: 0;
+  }
+  .schedule > div {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+  }
+  .schedule b {
+    font-size: 20px;
+  }
+  .studio .mix label {
+    font-size: 11px;
+  }
+  .studio .mix select {
+    padding: 7px 2px;
+    font-size: 12px;
+  }
+  .studio .swatches span {
+    font-size: 12px;
+  }
+  .deliveryBody {
+    padding: 24px 19px 20px;
+  }
+  .deliveryBody dl,
+  .deliveryCost {
+    font-size: 14px;
+  }
+  .deliveryBody dt {
+    gap: 5px;
+  }
+  .deliveryBody ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .deliveryBody li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 4px;
+  }
+  .deliveryActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .deliveryBody h2 {
+    margin-bottom: 16px;
+  }
+}
+
+/* Foto del local a sangre */
+.season:is(.panorama, .centro) {
+  color: white;
+  background: #16372c;
+  overflow: hidden;
+}
+.season:is(.panorama, .centro) .storePhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.season:is(.panorama, .centro) .storePhoto img {
+  object-position: 50% 56%;
+}
+.panorama .storePhoto::after {
+  background: linear-gradient(
+    90deg,
+    #092c24fa 0%,
+    #092c24d9 28%,
+    #0b282466 53%,
+    transparent 82%
+  );
+}
+.season:is(.panorama, .centro) .seasonCopy {
+  position: relative;
+  width: 100%;
+  padding: clamp(32px, 3.5vw, 58px) 6%;
+  text-shadow: 0 2px 9px #08191077;
+}
+.season:is(.panorama, .centro) small {
+  color: #ffe4ac;
+}
+.season:is(.panorama, .centro) h2 {
+  color: #fffdf6;
+}
+.season:is(.panorama, .centro) h2 i {
+  color: #ffe2a6;
+}
+.season:is(.panorama, .centro) button:first-child {
+  background: #ffebbf;
+  color: #173d30;
+}
+.season:is(.panorama, .centro) button + button {
+  color: white;
+  text-shadow: inherit;
+}
+.season:is(.panorama, .centro) .seasonCopy > div {
+  gap: 18px;
+}
+.centro .storePhoto::after {
+  background:
+    linear-gradient(0deg, #0e1d18a8, transparent 82%),
+    radial-gradient(
+      ellipse 55% 105% at center,
+      #151c18e8 0%,
+      #20191299 57%,
+      #28190638
+    );
+}
+.centro .seasonCopy {
+  text-align: center;
+}
+.centro .seasonCopy :is(small, div) {
+  justify-content: center;
+}
+.centro small::before,
+.centro small::after {
+  content: "";
+  height: 1px;
+  width: 36px;
+  background: #f6daa3;
+}
+.centro h2 br {
+  display: none;
+}
+.centro h2 i {
+  margin-left: 0.2em;
+}
+.centro .seasonCopy h2 {
+  font-size: clamp(42px, 5.3vw, 84px);
+  margin: 20px auto;
+}
+.centro .seasonCopy p {
+  margin: 0 auto 25px;
+  max-width: 460px;
+}
+@media (max-width: 700px) {
+  .season:is(.panorama, .centro) .seasonCopy {
+    padding: 38px 6% 26px;
+  }
+  .season:is(.panorama, .centro) .seasonCopy > div {
+    gap: 12px;
+  }
+  .season:is(.panorama, .centro) .seasonCopy h2 {
+    font-size: clamp(32px, 8.6vw, 48px);
+    margin: 16px 0;
+  }
+  .season:is(.panorama, .centro) p {
+    max-width: 275px;
+    margin-bottom: 20px;
+  }
+  .panorama .storePhoto::after {
+    background:
+      linear-gradient(90deg, #082c25ed, #092d2499 65%, #092d2430),
+      linear-gradient(0deg, #071d19b5, transparent);
+  }
+  .centro h2 br {
+    display: block;
+  }
+  .centro h2 i {
+    margin: 0;
+    font-size: 1.3em;
+  }
+  .centro .storePhoto::after {
+    background: #0d1d18ac;
+  }
+}
+
+.aboutPalmar {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  background: var(--mist, #f5ecda);
+  color: var(--forest);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 24px 0 30px;
+}
+
+.shopGallery {
+  position: relative;
+  margin: 0;
+  min-height: 310px;
+  background: #253f35;
+  touch-action: pan-y;
+}
+.shopGallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 40%;
+  transition: opacity 0.85s;
+}
+.shopGallery img[aria-hidden="true"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shopGallery img {
+    transition: none;
+  }
+}
+.shopGallery figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 50px 5% 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  background: linear-gradient(transparent, #081e18df);
+  font-size: 14px;
+  font-weight: 600;
+}
+.shopGallery span {
+  margin-right: auto;
+}
+.shopGallery b {
+  display: block;
+  color: #ffe5aa;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+.shopGallery button {
+  background: #15352da6;
+  border: 1px solid #fff9;
+  color: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.shopGallery button:hover {
+  background: #184739;
+}
+.aboutPalmar address,
+.shopLinks,
+.shopLinks a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--pine);
+}
+.shopLinks {
+  flex-wrap: wrap;
+  margin-top: 22px;
+  gap: 8px 20px;
+  font-size: 14px;
+}
+.shopLinks a {
+  text-decoration: none;
+  background: var(--pine);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 30px;
+}
+.shopLinks a:hover {
+  filter: brightness(1.15);
+}
+
+.aboutPalmar > div {
+  padding: clamp(24px, 3vw, 50px);
+  align-self: center;
+}
+.aboutPalmar small,
+.aboutPalmar button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.aboutPalmar small {
+  text-transform: uppercase;
+  font:
+    bold 11px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+.aboutPalmar h2 {
+  font:
+    bold clamp(29px, 3vw, 48px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 16px 0;
+}
+.aboutPalmar i {
+  font-weight: 400;
+}
+.aboutPalmar p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 48ch;
+  margin: 10px 0;
+}
+.shopLinks button {
+  background: none;
+  border: none;
+  color: var(--pine);
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+}
+.aboutPalmar button:hover {
+  filter: brightness(1.14);
+}
+@media (max-width: 760px) {
+  .aboutPalmar {
+    grid-template-columns: 1fr;
+  }
+  .shopGallery {
+    min-height: 0;
+    height: clamp(205px, 62vw, 350px);
+  }
+  .aboutPalmar p {
+    font-size: 14px;
+  }
+  .aboutPalmar > div {
+    padding: 22px;
+  }
+}
+
+.exploreTitle {
+  width: min(calc(100% - 2 * var(--pad)), calc(1290px - 2 * var(--pad)));
+  margin: 22px auto 12px;
+  color: var(--forest);
+  font: bold var(--size) var(--title);
+  letter-spacing: -0.6px;
+}
+.exploreTitle + .photoTiles {
+  margin-top: 0;
+}
+.sync[hidden] {
+  display: none;
+}
+@media (max-width: 560px) {
+  .exploreTitle {
+    font-size: 21px;
+    margin-top: 16px;
+  }
+}
+
+:root[data-palette] .app .mast.goldMast {
+  position: relative;
+  justify-content: center;
+  background: #001208;
+  padding: 0;
+  border-bottom: 2px solid #d2aa5c;
+  overflow: hidden;
+}
+/* Cuarta franja del panel original. */
+.goldMast button.shopBrand:first-child {
+  display: block;
+  width: 100%;
+  max-width: 1700px;
+  aspect-ratio: 1536/250;
+  background: url("./palmar-gold.webp") center bottom / 100% auto no-repeat;
+}
+:root[data-palette] .app .goldMast :is(.dispatchLink, .designTrigger) {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  margin: 0;
+  background: #03180fee;
+  color: #ffe6a7;
+  min-height: 42px;
+  min-width: 42px;
+  border: 1px solid #e7c87d77;
+  border-radius: 22px;
+  padding: 0 13px;
+  gap: 6px;
+  font-size: 12px;
+  justify-content: center;
+}
+:root[data-palette] .app .goldMast :is(.dispatchLink, .designTrigger) svg {
+  color: #ffe6a7;
+}
+:root[data-palette] .app .goldMast .designTrigger {
+  left: 10px;
+  right: auto;
+  font-size: 0;
+  gap: 0;
+  padding: 0;
+}
+@media (max-width: 1000px) {
+  .goldMast .dispatchLink span {
+    display: none;
+  }
+  :root[data-palette] .app .goldMast :is(.dispatchLink, .designTrigger) {
+    padding: 0;
+    right: 4px;
+    top: 4px;
+  }
+  :root[data-palette] .app .goldMast .designTrigger {
+    left: 4px;
+    right: auto;
+  }
+}
+@media (max-width: 760px) {
+  .goldMast button.shopBrand:first-child {
+    aspect-ratio: 4.6;
+    background-size: 134% auto;
+  }
+}
+@media (max-width: 500px) {
+  .goldMast button.shopBrand:first-child {
+    aspect-ratio: 3.87;
+    background-size: 160% auto;
+  }
+}
+.shopLinks button.shopContact {
+  padding: 12px 16px;
+  border: 1px solid currentColor;
+  border-radius: 28px;
+}
+.shopLinks {
+  gap: 6px 12px;
+}
+.shopLinks button:last-child {
+  flex-basis: 100%;
+}
+.shopLinks button:hover {
+  text-decoration: underline;
+}
+.shopGallery b {
+  margin: 0;
+}
+.topTabs.miniGallery {
+  background: #fffcf5;
+  gap: clamp(4px, 1.2vw, 20px);
+  padding: 8px 12px;
+}
+.topTabs.miniGallery button {
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  font-size: 13px;
+  min-width: 86px;
+  justify-content: center;
+  align-items: center;
+}
+.topTabs.miniGallery .categoryArt,
+.topTabs.miniGallery button > svg:not(.categoryArt) {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #cba461;
+  border-radius: 50%;
+  outline: none;
+  box-shadow: none;
+  background: #fff7e6;
+  color: #315143;
+  box-sizing: border-box;
+}
+.topTabs.miniGallery button > svg:not(.categoryArt) {
+  padding: 10px;
+}
+@media (max-width: 760px) {
+  .topTabs.miniGallery button {
+    min-width: 68px;
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .topTabs.miniGallery .categoryArt,
+  .topTabs.miniGallery button > svg:not(.categoryArt) {
+    width: 40px;
+    height: 40px;
+  }
+  .shopLinks {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shopLinks a,
+  .shopLinks button {
+    justify-content: center;
+  }
+}

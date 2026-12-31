@@ -3,3 +3,9 @@ dist/
 .DS_Store
 .vscode/
 ~$*
+
+.env*
+!.env.example
+catalog.local.json
+qa-output/
+.palmar-photos/

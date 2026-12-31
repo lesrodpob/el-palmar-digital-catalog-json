@@ -1,0 +1,645 @@
+:root[data-palette="azul"] {
+  --pine: #12365b;
+  --forest: #14576b;
+  --gold: #90e0d1;
+  --paper: #f1f6fa;
+  --line: #d0dfe9;
+  --title: "Segoe UI", system-ui, sans-serif;
+  --radius: 12px;
+}
+:root[data-palette="vino"] {
+  --pine: #662036;
+  --forest: #82354a;
+  --gold: #ffce95;
+  --paper: #fcf6ef;
+  --line: #ead8d1;
+}
+:root[data-palette="arcilla"] {
+  --pine: #883c28;
+  --forest: #95432b;
+  --gold: #ffd68d;
+  --paper: #fff9ef;
+  --line: #eadccc;
+  --radius: 23px;
+}
+[data-palette]:not([data-palette="verde"]) .app {
+  --pale: color-mix(in srgb, var(--pine) 9%, white);
+  --deep: color-mix(in srgb, var(--pine) 78%, black);
+}
+[data-palette]:not([data-palette="verde"])
+  .app
+  :is(
+    .sidebar,
+    .cart-toggle,
+    .cart-head,
+    .product-image-modal-add,
+    .side-item:hover,
+    .promo-arrow,
+    .product-info button
+  ) {
+  background: var(--pine);
+  color: white;
+}
+[data-palette]:not([data-palette="verde"])
+  .app
+  :is(.side-title, .side-tag, .category-scroll-hint) {
+  color: var(--gold);
+}
+[data-palette]:not([data-palette="verde"]) .app .sidebar .side-item.active {
+  background: var(--gold);
+  color: var(--deep);
+}
+[data-palette]:not([data-palette="verde"])
+  .app
+  :is(
+    .search-main-icon,
+    .search-box input,
+    .product-info strong,
+    .catalog-controls,
+    .products-head,
+    .sync,
+    .cart-box,
+    .product-image-modal-title strong,
+    .product-image-modal-price span
+  ) {
+  color: var(--pine);
+}
+[data-palette]:not([data-palette="verde"])
+  .app
+  :is(
+    .tiles button:nth-child(odd),
+    .main .search-box input,
+    .search-suggestion:hover,
+    .search-suggestion.active
+  ) {
+  background: var(--pale);
+}
+[data-palette]:not([data-palette="verde"]) .app .tiles button:hover {
+  background: var(--forest);
+  color: white;
+}
+[data-palette]:not([data-palette="verde"])
+  .app
+  :is(.facets select, .facets button, .pills button, .main .search-box input) {
+  border-color: var(--line);
+}
+.mast .designTrigger {
+  margin-left: auto;
+  border: 1px solid #ffffff57;
+  border-radius: 22px;
+  padding: 8px 14px;
+  font-size: 14px;
+  margin-right: 15px;
+}
+.mast .designTrigger[aria-expanded="true"] {
+  background: #ffffff18;
+}
+.app:is([data-layout="superior"], [data-layout="menu"]) {
+  display: block;
+  overflow: hidden;
+  height: 100dvh;
+}
+.app:is([data-layout="superior"], [data-layout="menu"]) .main {
+  height: 100dvh;
+  overflow: auto;
+  padding: 0;
+  scroll-padding-top: 134px;
+}
+
+.app .mast {
+  padding-block: 12px;
+}
+.studio {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  font:
+    14px "Segoe UI",
+    sans-serif;
+}
+.studioInner {
+  max-width: 1290px;
+  margin: auto;
+  padding: 14px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.conceptRow,
+.mix,
+.swatches,
+.mix label,
+.topTabs,
+.topTabs button,
+.menuLine,
+.menuLine button,
+.menuLine header,
+.coverCopy button,
+.photoCaption,
+.slideBar,
+.slideBar div,
+.slideBar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio button,
+.topTabs button,
+.menuLine button,
+.concept button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  min-height: 36px;
+}
+.conceptRow {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.conceptRow strong {
+  margin-right: 8px;
+}
+.conceptRow button,
+.topTabs button {
+  padding: 8px 12px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.conceptRow button[aria-pressed="true"],
+.topTabs button[aria-current],
+.menuLine button[aria-current] {
+  background: var(--pine);
+  color: white;
+}
+.conceptRow button[aria-pressed="false"]:hover,
+.topTabs button:not([aria-current]):hover,
+.menuLine button:not([aria-current]):hover {
+  background: var(--paper);
+}
+.mix {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.mix label,
+.swatches span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.swatches button {
+  border-radius: 50%;
+  height: 29px;
+  width: 29px;
+  min-height: 29px;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 1px solid var(--pine);
+  outline-offset: 2px;
+}
+.mix select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  background: white;
+  color: inherit;
+  font-size: 14px;
+}
+.topTabs,
+.menuLine {
+  position: sticky;
+  top: 0;
+  /* Sobre las tarjetas, debajo del carrito fijo (20). */
+  z-index: 10;
+  min-height: 52px;
+  background: white;
+  padding: 6px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.topTabs {
+  overflow: auto;
+  justify-content: safe center;
+  gap: 3px;
+  scrollbar-width: thin;
+}
+.topTabs button {
+  font-weight: 600;
+}
+.menuLine > button {
+  padding: 6px 14px;
+  border-radius: 24px;
+  background: var(--paper);
+  font-weight: 600;
+}
+.menuLine > span {
+  font-size: 14px;
+}
+.menuLine dialog {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: min(380px, 94vw);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  color: var(--pine);
+  background: white;
+}
+.menuLine dialog::backdrop {
+  background: #10182888;
+}
+.menuLine dialog section {
+  min-height: 100%;
+  padding: 25px;
+}
+.menuLine header {
+  justify-content: space-between;
+  font: 22px var(--title);
+  margin-bottom: 15px;
+}
+.menuLine dialog button {
+  padding: 14px;
+  border-radius: 12px;
+}
+.menuLine nav button {
+  width: 100%;
+  font-size: 16px;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.concept {
+  margin: 20px auto 0;
+  width: min(calc(100% - 2 * var(--pad)), calc(1290px - 2 * var(--pad)));
+  overflow: hidden;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  color: white;
+  background: var(--pine);
+  border-radius: var(--radius);
+}
+.coverCopy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(26px, 3.7vw, 60px);
+}
+.coverBell {
+  position: absolute;
+  right: -33px;
+  bottom: -30px;
+  z-index: -1;
+  color: var(--gold);
+  opacity: 0.09;
+  transform: rotate(-20deg);
+}
+.coverCopy span,
+.photoCaption small {
+  font:
+    700 11px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.coverCopy h2 {
+  font: 600 clamp(31px, 3.2vw, 48px)/1.04 var(--title);
+  letter-spacing: -0.04em;
+  margin: 18px 0;
+}
+.coverCopy i {
+  color: var(--gold);
+}
+.coverCopy p {
+  max-width: 350px;
+  line-height: 1.55;
+  color: #ffffffe6;
+  margin-bottom: 24px;
+}
+.cover .coverCopy button {
+  background: var(--gold);
+  color: #231b19;
+  border-radius: 30px;
+  padding: 13px 22px;
+  font-weight: bold;
+  gap: 16px;
+}
+.coverArt,
+.scene {
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 177% auto;
+  background-color: var(--pine);
+}
+.coverArt {
+  position: relative;
+  overflow: hidden;
+}
+.coverArt:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, var(--pine), transparent 17%);
+}
+.coverArt:before,
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: right center;
+  width: 185%;
+  right: 0;
+  left: auto;
+}
+.scene:before {
+  width: 225%;
+}
+.photoTiles {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: repeat(2, clamp(133px, 14vw, 195px));
+  gap: 12px;
+}
+.photoTiles button {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.photoTiles button:first-child {
+  grid-row: span 2;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: 185% auto;
+  transition: transform 0.28s;
+}
+.photoTiles button:hover .scene {
+  transform: scale(1.03);
+}
+.scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #06162bdf 100%);
+}
+.photoCaption {
+  position: absolute;
+  inset: auto 6% 12%;
+  justify-content: space-between;
+  text-align: left;
+  font: 700 clamp(22px, 2.6vw, 38px) var(--title);
+  letter-spacing: -0.03em;
+}
+.photoCaption small {
+  display: block;
+  margin-bottom: 7px;
+}
+.photoCaption svg {
+  border: 1px solid #fffa;
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  padding: 8px;
+}
+.photoTiles button:first-child .photoCaption {
+  font-size: clamp(30px, 4vw, 58px);
+}
+.gallery {
+  background: var(--pine);
+  color: white;
+  border-radius: var(--radius);
+}
+.galleryImage,
+.galleryImage img {
+  display: block;
+  width: 100%;
+  padding: 0;
+  height: auto;
+  aspect-ratio: 8/3;
+  object-fit: contain;
+}
+.slideBar {
+  padding: 8px 18px;
+  justify-content: center;
+}
+.slideBar button {
+  justify-content: center;
+  padding: 0;
+}
+.slideBar div {
+  gap: 0;
+}
+.slideBar div button {
+  width: 23px;
+}
+.slideBar div button:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #fff8;
+  border-radius: 50%;
+}
+.slideBar div button[aria-pressed="true"]:before {
+  background: var(--gold);
+  width: 19px;
+  border-radius: 10px;
+}
+.slideBar .slideLink {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: bold;
+}
+@media (max-width: 850px) {
+  .studioInner {
+    gap: 10px;
+  }
+  .conceptRow button {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .mix {
+    gap: 10px;
+  }
+  .coverCopy {
+    padding: 23px;
+  }
+  .coverCopy p {
+    font-size: 14px;
+  }
+  .coverCopy h2 {
+    font-size: 30px;
+  }
+  .photoTiles {
+    grid-template-rows: repeat(2, 116px);
+  }
+}
+@media (max-width: 650px) {
+  .app .mast {
+    gap: 5px;
+  }
+  .app .mast .designTrigger {
+    font-size: 12px;
+    margin-right: 3px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .app .mast button:first-child {
+    font-size: 19px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .app .mast button:first-child svg {
+    width: 23px;
+  }
+  .app .mast button:last-child {
+    max-width: 90px;
+    gap: 3px;
+    text-align: left;
+    line-height: 1.22;
+  }
+  .conceptRow strong {
+    display: none;
+  }
+  .conceptRow {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .studioInner {
+    padding-block: 9px;
+  }
+  .mix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    width: 100%;
+  }
+  .mix label {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .mix select {
+    width: 100%;
+    font-size: 13px;
+  }
+  .swatches {
+    grid-column: span 2;
+  }
+  .topTabs button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .cover {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .coverArt {
+    height: 132px;
+    background-size: 180% auto;
+  }
+  .coverCopy h2 {
+    font-size: clamp(25px, 7.6vw, 36px);
+    margin: 10px 0;
+  }
+  .coverCopy p {
+    margin: 10px 0 16px;
+  }
+  .coverCopy {
+    padding: 21px;
+  }
+  .concept {
+    margin-top: 12px;
+  }
+  .photoTiles {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 170px 108px;
+    gap: 7px;
+  }
+  .photoTiles button:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .photoCaption {
+    font-size: 16px;
+  }
+  .photoCaption small {
+    font-size: 9px;
+  }
+  .photoCaption svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+  }
+  .slideBar {
+    padding: 6px 11px;
+    gap: 4px;
+  }
+  .slideBar div button {
+    width: 16px;
+  }
+  .slideBar .slideLink {
+    font-size: 12px;
+    gap: 3px;
+  }
+}
+
+.photoTiles.explorar .scene:after {
+  background: linear-gradient(transparent 12%, rgba(7, 32, 25, 0.94));
+}
+.photoTiles.explorar .photoCaption {
+  font-family: "Segoe UI", sans-serif;
+}
+.photoTiles.explorar .photoCaption small {
+  color: #ffe7b7;
+}
+.photoTiles.explorar button:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: -4px;
+}
+@media (min-width: 701px) {
+  .photoTiles.explorar {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(115px, 12vw, 172px));
+  }
+  .photoTiles.explorar button {
+    grid-column: span 4;
+  }
+  .photoTiles.explorar button:first-child {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+  .photoTiles.explorar button:is(:nth-child(2), :nth-child(3)) {
+    grid-column: span 5;
+  }
+  .photoTiles.explorar button:not(:first-child) .photoCaption {
+    font-size: clamp(20px, 2vw, 32px);
+  }
+}
+@media (max-width: 700px) {
+  .photoTiles.explorar {
+    grid-template-rows: 150px;
+    grid-auto-rows: 100px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photoTiles.explorar button:last-child {
+    grid-column: span 2;
+  }
+  .photoTiles.explorar button:not(:first-child) .photoCaption {
+    font-size: clamp(13px, 3.6vw, 18px);
+  }
+  .photoTiles.explorar .photoCaption svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+  }
+}
