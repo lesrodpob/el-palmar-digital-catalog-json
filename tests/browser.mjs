@@ -67,6 +67,10 @@ try {
     assert.equal(await page.locator("#products-section,.facets").count(), 0);
     await page.locator(".aboutPalmar").waitFor();
     assert.equal(await page.locator(".explorar button").count(), 6);
+    await page.locator(".catalogHelp summary").click();
+    await page.locator(".catalogHelp video").waitFor();
+    assert.equal(await page.locator(".catalogHelp li").count(), 3);
+    await page.locator(".catalogHelp summary").click();
     await page.locator(".deliveryLink").click();
     await page.locator(".ficha [data-delivery]").waitFor();
     await page.keyboard.press("Escape");
@@ -87,6 +91,7 @@ try {
     await page.goBack();
     await page.locator(".choices").waitFor({ state: "hidden" });
     await page.locator(".product-grid .product-info button").first().click();
+    assert.equal(await page.locator(".product-image-modal").count(), 0);
     await page.locator(".cart-open").waitFor();
     assert.equal(errors.length, 0);
     console.log(width, "OK");
@@ -104,7 +109,7 @@ try {
       }
       const select = page
         .locator(".choices label")
-        .filter({ hasText: "Formato" })
+        .filter({ hasText: /Formato|Tama\u00f1o/ })
         .locator("select");
       await select.selectOption("1500ml");
       await page.waitForURL(/id=1120/);

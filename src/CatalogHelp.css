@@ -1,0 +1,114 @@
+.catalogHelp {
+  margin: 12px 0 -8px;
+  color: var(--pine);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.catalogHelp summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+}
+.catalogHelp summary::-webkit-details-marker {
+  display: none;
+}
+.catalogHelp summary small {
+  border-radius: 15px;
+  padding: 2px 8px;
+  background: #f4e7ca;
+}
+.catalogHelp[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.guideBody {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(15px, 4vw, 52px);
+  padding: 20px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin: 6px 0 18px;
+}
+.guideBody video {
+  width: min(265px, 29vw, 31vh);
+  aspect-ratio: 390/850;
+  border-radius: 17px;
+  background: #faf6ed;
+  box-shadow: 0 3px 18px #243c3021;
+}
+.guideBody > div {
+  max-width: 420px;
+}
+.guideBody h3 {
+  font: bold 26px Georgia;
+  margin: 0;
+}
+.guideBody p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.guideBody ol {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.guideBody button {
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 12px;
+  color: inherit;
+  font: inherit;
+  background: #faf8f2;
+  cursor: pointer;
+  width: 100%;
+}
+.guideBody button[aria-current],
+.guideBody button:hover {
+  background: #eff4ec;
+  border-color: #9db49e;
+}
+.guideBody button span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pine);
+  color: white;
+}
+.guideBody b {
+  display: block;
+  margin-bottom: 3px;
+}
+@media (max-width: 650px) {
+  .guideBody {
+    flex-direction: column;
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .guideBody video {
+    width: min(245px, 100%, 29vh);
+  }
+  .guideBody h3 {
+    font-size: 21px;
+  }
+  .guideBody button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .guideBody ol {
+    margin: 7px 0;
+  }
+}

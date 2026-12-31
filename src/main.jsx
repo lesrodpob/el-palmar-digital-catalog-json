@@ -1,3 +1,5 @@
+import { CatalogHelp } from "./CatalogHelp";
+import { packIndex } from "./packs.js";
 import { Browse, useCategoryView } from "./preview/Browse.jsx";
 import {
   groupMap,
@@ -13,7 +15,7 @@ import { rules } from "./config";
 import { groupProducts } from "./model";
 import { rank, related } from "./search";
 import { useDebounce, useHistory, readRoute } from "./navigation";
-import { Detail } from "./Detail";
+import { Detail, PackChoices } from "./Detail";
 import { Visual } from "./Visual";
 import {
   trackEvent,
@@ -143,6 +145,7 @@ function App({ preview }) {
     [tracking, setTracking] = useState(consent);
   const query = useDebounce(search.trim(), 230);
   const visible = useMemo(() => products.filter(isVisible), [products]);
+  const packs = useMemo(() => packIndex(visible), [visible]);
   const imageProduct = visible.find((p) => p.id === detail);
   function setImageProduct(p) {
     setDetail(p?.id || null);
@@ -400,7 +403,7 @@ function App({ preview }) {
     }
   }
 
-  const matches = useMemo(() => rank(visible, query), [visible, query]);
+  const matches = useMemo(() => rank(packs.cards, query), [packs, query]);
   const searchSuggestions = query ? matches.slice(0, 7) : [];
   const showSearchSuggestions =
     query === search.trim() &&
@@ -517,13 +520,13 @@ function App({ preview }) {
               .flatMap(([, categories]) => categories)
         : groupMap[categoryForFamilies];
 
-    const families = visible
+    const families = packs.cards
       .filter((p) => cats?.includes(p.category))
       .map((p) => p.family)
       .filter(Boolean);
 
     return [...new Set(families)].sort((a, b) => a.localeCompare(b, "es"));
-  }, [visible, selectedCategory, query]);
+  }, [packs, selectedCategory, query]);
 
   // Ventas por código de barras para ordenar el catálogo por popularidad.
   // El reporte de ventas se mantiene separado del catálogo y se cruza por código.
@@ -549,9 +552,13 @@ function App({ preview }) {
       ),
     [matches, selectedCategory, selectedFamily, query],
   );
+  const valuesFor = (p, k) =>
+    k === "pack" && p.packLabels
+      ? [fieldValue(p, k), ...p.packLabels]
+      : [fieldValue(p, k)];
   const fits = (p, skip) =>
     Object.entries(filters).every(
-      ([k, v]) => k === skip || !v || fieldValue(p, k) === v,
+      ([k, v]) => k === skip || !v || valuesFor(p, k).includes(v),
     );
   const options = useMemo(
     () =>
@@ -562,7 +569,7 @@ function App({ preview }) {
             ...new Set(
               scope
                 .filter((p) => fits(p, k))
-                .map((p) => fieldValue(p, k))
+                .flatMap((p) => valuesFor(p, k))
                 .filter(Boolean),
             ),
           ].sort((a, b) => a.localeCompare(b, "es", { numeric: true })),
@@ -1239,6 +1246,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
 
             {!loading && !error && (
               <>
+                {showHomePromos && <CatalogHelp />}
                 {showHomePromos &&
                   featuredProducts.length > 0 &&
                   preview?.featured?.({
@@ -1260,7 +1268,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                   <>
                     {showHomePromos && (
                       <Discovery
-                        list={visible}
+                        list={packs.cards}
                         filter={filter}
                         select={setImageProduct}
                         category={selectCategory}
@@ -1562,6 +1570,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                                 }
                                 key={p.id}
                                 product={p}
+                                choices={packs.choices.get(p.id)}
                                 onAdd={addToCart}
                                 onImageClick={setImageProduct}
                                 searchResult={p.id === searchSelectedProductId}
@@ -1734,7 +1743,9 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
               <Favorite product={imageProduct} full />
               <Detail
                 p={imageProduct}
-                list={visible}
+                list={packs.cards}
+                packs={packs}
+                money={money}
                 select={setImageProduct}
               />
               <div className="product-image-modal-actions">
@@ -1968,7 +1979,12 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                           ))}
                         </div>
                       )}
-                      <strong>{money(item.price)} por unidad</strong>
+                      <strong>
+                        {money(item.price)}{" "}
+                        {packs.parent.has(String(item.id))
+                          ? "por pack"
+                          : "por unidad"}
+                      </strong>
                     </div>
                     {item.isPromotion ? (
                       <div
@@ -2228,7 +2244,8 @@ function Discovery({ list, filter, select, category }) {
 }
 
 function ProductCard({
-  product: p,
+  product: unit,
+  choices,
   onAdd,
   onImageClick,
   position,
@@ -2236,6 +2253,8 @@ function ProductCard({
   searchResult,
 }) {
   const ref = useRef(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const p = choices?.find((row) => row.p.id === selectedId)?.p || unit;
   const source = promo ? "featured" : "catalog";
   useEffect(() => {
     if (!enabled || !window.IntersectionObserver) return;
@@ -2260,7 +2279,7 @@ function ProductCard({
   return (
     <article
       ref={ref}
-      id={"product-" + p.id}
+      id={"product-" + unit.id}
       className={"card smart " + (searchResult ? "search-result-card" : "")}
     >
       <Favorite product={p} />
@@ -2279,6 +2298,16 @@ function ProductCard({
         </small>
         <b>{p.name}</b>
       </button>
+      {choices?.length > 0 && (
+        <PackChoices
+          p={unit}
+          selected={p}
+          choices={choices}
+          money={money}
+          select={(item) => setSelectedId(item.id)}
+          source="catalog"
+        />
+      )}
       <div className="product-info">
         <strong>{p.price > 0 ? money(p.price) : "Consultar"}</strong>
         <em className="stock-ok">

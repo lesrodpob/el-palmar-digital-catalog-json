@@ -21,7 +21,17 @@ export function rank(list, query) {
   const q = clean(query);
   if (!q) return query.trim() ? [] : list;
   const terms = q.split(" ");
+  const packQuery = terms.some((t) => ["pack", "caja", "display"].includes(t));
+  const quantity = packQuery
+    ? terms.find((t) => /^(?:x)?[1-9]\d?$/.test(t))
+    : null;
   function score(p) {
+    if (
+      quantity &&
+      p.packSizes &&
+      !p.packSizes.includes(Number(quantity.replace("x", "")))
+    )
+      return 0;
     if ([p.id, p.barcode, p.sku].includes(q)) return 1;
     if (q === p.key) return 2;
     if (

@@ -157,6 +157,7 @@ export function groupProducts(list) {
   }
   return [...groups.values()].flatMap((items) =>
     items.length === 1 ||
+    items.some((p) => p.hasPacks) ||
     new Set(items.map((p) => p.format)).size !== items.length
       ? items
       : [{ ...items[0], formats: items.length }],

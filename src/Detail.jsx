@@ -1,9 +1,11 @@
 import React from "react";
 import { related } from "./search.js";
 import { productEvent } from "./analytics.js";
-export function Detail({ p, list, select }) {
+export function Detail({ p: selected, list, select, packs, money }) {
+  const p = packs.parent.get(selected.id) || selected;
+  const choices = packs.choices.get(p.id) || [];
   const [origin] = React.useState(p.id);
-  const first = list.find((x) => x.id === origin);
+  const first = list.find((x) => x.id === origin) || packs.parent.get(origin);
   const family = list.filter((x) => x.productFamily === p.productFamily);
   const peers = p.brand
     ? [
@@ -22,7 +24,6 @@ export function Detail({ p, list, select }) {
     ["variant", "Variante", "variant"],
     ["format", "Formato", "format"],
     ["packaging", "Envase", "packaging"],
-    ["presentation", "Presentación", "packaging"],
   ];
   return (
     <section className="choices">
@@ -31,13 +32,16 @@ export function Detail({ p, list, select }) {
           p.brand,
           p.category,
           p.family,
-          p.commercialPresentation,
-          "Código " + p.id,
-          p.barcode,
+          selected.commercialPresentation,
+          "Código " + selected.id,
+          selected.barcode,
         ]
           .filter(Boolean)
           .join(" · ")}
       </strong>
+      {choices.length > 0 && (
+        <PackChoices {...{ p, selected, choices, money, select }} />
+      )}
       <div>
         {fields.map(([key, title, event]) => {
           const options = new Map();
@@ -71,11 +75,15 @@ export function Detail({ p, list, select }) {
             if ((x[key] || variant) && !options.has(x[key]))
               options.set(x[key], x);
           }
-          if (!options.size || (variant && options.size === 1 && !p.variant))
+          if (
+            (choices.length && options.size === 1 && p[key]) ||
+            !options.size ||
+            (variant && options.size === 1 && !p.variant)
+          )
             return null;
           return (
             <label key={key}>
-              {title}
+              {choices.length && key === "format" ? "Tama\u00f1o" : title}
               <select
                 value={p[key]}
                 onChange={(e) => {
@@ -104,7 +112,7 @@ export function Detail({ p, list, select }) {
           <button onClick={() => select(first)}>← Volver a {first.name}</button>
         </div>
       )}
-      {family.length > 1 && (
+      {!choices.length && family.length > 1 && (
         <div>
           {family.map((x) => (
             <button
@@ -137,5 +145,36 @@ export function Detail({ p, list, select }) {
           ))}
       </details>
     </section>
+  );
+}
+
+export function PackChoices({
+  p,
+  selected,
+  choices,
+  money,
+  select,
+  source = "detail",
+}) {
+  return (
+    <div className="packChoices" role="group" aria-label="Formato de compra">
+      <b>Elige tu formato</b>
+      {[{ p, kind: "Unidad" }, ...choices].map(({ p: item, kind, count }) => (
+        <button
+          key={item.id}
+          type="button"
+          aria-pressed={selected.id === item.id}
+          onClick={() => {
+            productEvent("product_format_selected", item, source);
+            select(item);
+          }}
+        >
+          {item.id === p.id ? kind : count ? kind + " × " + count : item.name} ·{" "}
+          {item.price > 0 ? money(item.price) : "Consultar"}
+          {choices.filter((r) => r.kind === kind && r.count === count).length >
+            1 && " #" + item.id}
+        </button>
+      ))}
+    </div>
   );
 }

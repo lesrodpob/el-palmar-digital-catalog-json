@@ -383,3 +383,7 @@ footer button {
     transition: none !important;
   }
 }
+
+.choices .packChoices {gap:7px}
+.choices .packChoices b{width:100%}
+.choices .packChoices button[aria-pressed="true"]{background:var(--pine);color:white}
