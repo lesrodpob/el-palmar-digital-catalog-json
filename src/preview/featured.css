@@ -397,3 +397,83 @@
 .selection .showcase .smart:first-child .visual svg {
   overflow: hidden;
 }
+.iceOffer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: #faedcc;
+  color: #304f40;
+  font:
+    600 13px/1.35 "Segoe UI",
+    sans-serif;
+  border-left: 3px solid #cc9337;
+}
+.iceOffer strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.iceRegular {
+  display: block;
+  font:
+    500 11px/1.3 "Segoe UI",
+    sans-serif;
+  color: #526554;
+}
+.main .selection .smart .inspect > b:has(.iceOffer) {
+  padding-right: 0;
+}
+.main .selection .smart:not(:first-child) .inspect > b:has(.iceOffer) {
+  padding-top: 4px;
+}
+.smart .inspect > b:has(.iceOffer) {
+  white-space: normal;
+  overflow: visible;
+  display: block;
+  -webkit-line-clamp: unset;
+}
+@media (max-width: 560px) {
+  .iceOffer {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .iceOffer strong {
+    font-size: 13px;
+  }
+}
+
+.main .selection .showcase .smart:first-child:has(.iceDeal) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.icePrices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.icePrices span {
+  display: grid;
+  gap: 2px;
+  font: 500 12px/1.3 "Segoe UI", sans-serif;
+  color: #526554;
+}
+.icePrices span + span {
+  padding-left: 12px;
+  border-left: 1px solid #dedace;
+  color: #104432;
+}
+.selection .showcase .smart .iceDeal .icePrices strong { font-size: 18px; color: inherit; }
+.icePrices span + span strong { font-weight: 800; }
+.selection .showcase .smart .iceDeal .icePrices { margin-right: auto; }
+.selection .showcase .smart .iceDeal button.iceBulk {
+  background: #eef3ea;
+  color: #104432;
+  font-weight: 600;
+}
+.selection .showcase .smart .iceDeal button.iceBulk:hover { background: #dce8d8; }

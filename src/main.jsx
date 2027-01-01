@@ -1,3 +1,4 @@
+import { iceOffer, sellingPrice } from "./ice.js";
 import { CatalogHelp } from "./CatalogHelp";
 import { packIndex } from "./packs.js";
 import { Browse, useCategoryView } from "./preview/Browse.jsx";
@@ -351,8 +352,10 @@ function App({ preview }) {
             publicCategories().includes(p.category) &&
             (p.stock > 0 || isCajaDisplay(p)),
         )
-        .sort((a, b) =>
-          a.name.localeCompare(b.name, "es", { sensitivity: "base" }),
+        .sort(
+          (a, b) =>
+            (iceOffer(a)?.kg ?? Infinity) - (iceOffer(b)?.kg ?? Infinity) ||
+            a.name.localeCompare(b.name, "es", { sensitivity: "base" }),
         ),
     [products],
   );
@@ -658,34 +661,16 @@ function App({ preview }) {
 
   const cartUnits = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Descuento de hielo por formato:
-  // - Hielo de 2 kg: desde 30 bolsas -> $100 menos por bolsa.
-  // - Hielo de 1 kg: desde 50 bolsas -> $100 menos por bolsa.
-  // Cada formato se calcula por separado.
-  const ice2kgUnits = cart
-    .filter((item) => {
-      const text = `${item.name} ${item.family}`.toLowerCase();
-      return /hielo/.test(text) && /\b2\s*(?:kg|kl|kilos?)\b/i.test(text);
-    })
-    .reduce((sum, item) => sum + item.quantity, 0);
-
-  const ice1kgUnits = cart
-    .filter((item) => {
-      const text = `${item.name} ${item.family}`.toLowerCase();
-      return /hielo/.test(text) && /\b1\s*(?:kg|kl|kilos?)\b/i.test(text);
-    })
-    .reduce((sum, item) => sum + item.quantity, 0);
-
   const cartSubtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
 
-  const iceDiscount =
-    (ice2kgUnits >= 30 ? ice2kgUnits * 100 : 0) +
-    (ice1kgUnits >= 50 ? ice1kgUnits * 100 : 0);
-
-  const cartTotal = cartSubtotal - iceDiscount;
+  const cartTotal = cart.reduce(
+    (sum, item) => sum + sellingPrice(item) * item.quantity,
+    0,
+  );
+  const iceDiscount = cartSubtotal - cartTotal;
 
   const PRODUCTS_PER_PAGE = 24;
   const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -750,7 +735,9 @@ function App({ preview }) {
     }, 50);
   }
 
-  function addToCart(product) {
+  function addToCart(product, mode) {
+    const minimum = mode === "iceDeal" ? iceOffer(product)?.minimum : null;
+    if (minimum && effectiveStock(product) < minimum) return;
     if (!(product.price > 0)) return;
     if (product.stock <= 0 && !isCajaDisplay(product)) return;
     const cartProduct = isCajaDisplay(product)
@@ -777,10 +764,12 @@ function App({ preview }) {
       if (existing) {
         if (existing.quantity >= effectiveStock(cartProduct)) return prev;
         return prev.map((i) =>
-          i.id === cartProduct.id ? { ...i, quantity: i.quantity + 1 } : i,
+          i.id === cartProduct.id
+            ? { ...i, quantity: minimum ? Math.max(minimum, i.quantity) : i.quantity + 1 }
+            : i,
         );
       }
-      return [...prev, { ...cartProduct, quantity: 1 }];
+      return [...prev, { ...cartProduct, quantity: minimum || 1 }];
     });
   }
 
@@ -915,7 +904,9 @@ function App({ preview }) {
     const whatsappNumber = "988137633";
     const lines = cart.flatMap((i) => {
       if (!i.isPromotion) {
-        return [`• ${i.name} x${i.quantity} — ${money(i.price * i.quantity)}`];
+        return [
+          `• ${i.name} x${i.quantity} — ${money(sellingPrice(i) * i.quantity)}`,
+        ];
       }
 
       const detail = i.promotionSelections
@@ -929,7 +920,7 @@ function App({ preview }) {
 
     const discountLine =
       iceDiscount > 0
-        ? `\u{1F3AF} Descuento por volumen en hielo: -${money(iceDiscount)}\n`
+        ? `\u{1F3AF} Ahorro en hielo incluido: ${money(iceDiscount)}\n`
         : "";
 
     const message = `\u{1F3EA} Hola Distribuidora El Palmar
@@ -938,7 +929,7 @@ function App({ preview }) {
 
 ${lines.join("\n")}
 
-\u{1F4B5} Subtotal: ${money(cartSubtotal)}
+\u{1F4B5} Subtotal sin descuento: ${money(cartSubtotal)}
 ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
 
 \u{1F4CB} Quedo atento/a para confirmar el pedido.
@@ -1282,18 +1273,6 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                           </div>
                         )}
 
-                        {products.some(
-                          (p) => p.family.toLowerCase() === "hielos",
-                        ) && (
-                          <div className="ice-deal">
-                            <img
-                              loading="lazy"
-                              src="/hielo-volumen-banner.png"
-                              alt="Descuento por volumen en hielo"
-                            />
-                          </div>
-                        )}
-
                         {!preview?.featured && (
                           <div className="promo-carousel">
                             {promoTotalPages > 1 && (
@@ -1315,6 +1294,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                                 <ProductCard
                                   key={p.id}
                                   product={p}
+                                  quantity={cart.find((item) => item.id === p.id)?.quantity || 0}
                                   onAdd={addToCart}
                                   onImageClick={(product) => {
                                     setImageProduct(product);
@@ -1980,7 +1960,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                         </div>
                       )}
                       <strong>
-                        {money(item.price)}{" "}
+                        {money(sellingPrice(item))}{" "}
                         {packs.parent.has(String(item.id))
                           ? "por pack"
                           : "por unidad"}
@@ -2017,7 +1997,7 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                       </div>
                     )}
                     <b className="lineTotal">
-                      {money(item.quantity * item.price)}
+                      {money(item.quantity * sellingPrice(item))}
                     </b>
                     <button
                       aria-label={"Quitar " + item.name}
@@ -2063,7 +2043,9 @@ ${discountLine}\u{1F4B0} Total: ${money(cartTotal)}
                       {cartUnits === 1 ? "unidad" : "unidades"}
                     </span>
                     {iceDiscount > 0 && (
-                      <small>Descuento hielo: -{money(iceDiscount)}</small>
+                      <small>
+                        Ahorro en hielo incluido: {money(iceDiscount)}
+                      </small>
                     )}
                   </div>
                   <b>{money(cartTotal)}</b>
@@ -2244,6 +2226,7 @@ function Discovery({ list, filter, select, category }) {
 }
 
 function ProductCard({
+  quantity = 0,
   product: unit,
   choices,
   onAdd,
@@ -2255,6 +2238,8 @@ function ProductCard({
   const ref = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
   const p = choices?.find((row) => row.p.id === selectedId)?.p || unit;
+  const offer = iceOffer(p);
+  const deal = promo && offer;
   const source = promo ? "featured" : "catalog";
   useEffect(() => {
     if (!enabled || !window.IntersectionObserver) return;
@@ -2296,7 +2281,15 @@ function ProductCard({
           {p.brand || p.family || p.category}
           {p.formats ? " · " + p.formats + " formatos" : ""}
         </small>
-        <b>{p.name}</b>
+        <b>
+          {offer ? "Hielo de " + offer.kg + " kg" : p.name}
+          {offer && !deal && (
+            <span className="iceOffer">
+              <strong>{money(offer.price)}</strong>
+              <span>Desde {offer.minimum} bolsas</span>
+            </span>
+          )}
+        </b>
       </button>
       {choices?.length > 0 && (
         <PackChoices
@@ -2308,14 +2301,31 @@ function ProductCard({
           source="catalog"
         />
       )}
-      <div className="product-info">
-        <strong>{p.price > 0 ? money(p.price) : "Consultar"}</strong>
+      <div className={deal ? "product-info iceDeal" : "product-info"}>
+        {deal ? (
+          <div className="icePrices">
+            <span>Precio normal<strong>{money(p.price)}</strong></span>
+            <span>Desde {offer.minimum} bolsas<strong>{money(offer.price)}</strong></span>
+          </div>
+        ) : (
+          <strong>
+            {p.price > 0 ? money(p.price) : "Consultar"}
+            {offer && <small className="iceRegular"> Precio normal</small>}
+          </strong>
+        )}
         <em className="stock-ok">
           {p.stock > 0 ? "En stock" : "Consultar stock"}
         </em>
         <button disabled={p.price <= 0} onClick={() => onAdd(p)}>
           <ShoppingCart size={15} /> Agregar
         </button>
+        {deal && (
+          <button className="iceBulk" disabled={p.price <= 0 || effectiveStock(p) < offer.minimum}
+            onClick={() => onAdd(p, "iceDeal")}>
+            {quantity >= offer.minimum ? "Ver mi pedido" :
+              (quantity ? "Completar " : "Agregar ") + offer.minimum + " bolsas"}
+          </button>
+        )}
       </div>
     </article>
   );

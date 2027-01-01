@@ -2,6 +2,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon.jsx";
 import { CategoryArt } from "./preview/MesaProducts.jsx";
 import { Featured } from "./preview/Featured.jsx";
 import entrance from "./preview/entrada-palmar.png";
+import spirits from "./preview/local-destilados.webp";
 import {
   ChevronLeft,
   ChevronRight,
@@ -178,14 +179,14 @@ export function PhotoTiles({ type, category, groups }) {
 }
 const photos = [
   {
-    src: entrance,
+    src: shopPhoto, focus: "55% 40%",
+    alt: "Pasillo con estanterías de vinos y refrigeradores de bebidas",
+  },
+  { src: spirits, focus: "50% 26%", alt: "Selección de destilados y estuches" },
+  {
+    src: entrance, focus: "62% 32%",
 
     alt: "Entrada de Distribuidora El Palmar con letreros de Pepsi y Cristal",
-  },
-  {
-    src: shopPhoto,
-
-    alt: "Pasillo con estanterías de vinos y refrigeradores de bebidas",
   },
 ];
 
@@ -233,12 +234,19 @@ function ShopGallery() {
         if (Math.abs(dx) > 48) move(dx < 0 ? 1 : -1);
       }}
     >
-      {photos.map((photo, i) => (
+      {photos.map((photo, i) => photo.src === spirits ? (
+        <svg key={photo.src} className="shopShelves" viewBox="0 58 1300 595"
+          preserveAspectRatio="xMidYMid slice" role="img" aria-label={photo.alt}
+          aria-hidden={i !== index}>
+          <image href={photo.src} width="1300" height="979" />
+        </svg>
+      ) : (
         <img
           key={photo.src}
           src={photo.src}
           loading="lazy"
           alt={photo.alt}
+          style={{ objectPosition: photo.focus }}
           aria-hidden={i !== index}
         />
       ))}

@@ -730,7 +730,7 @@
   background: #253f35;
   touch-action: pan-y;
 }
-.shopGallery img {
+.shopGallery :is(img, .shopShelves) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -739,11 +739,11 @@
   object-position: 55% 40%;
   transition: opacity 0.85s;
 }
-.shopGallery img[aria-hidden="true"] {
+.shopGallery :is(img, .shopShelves)[aria-hidden="true"] {
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .shopGallery img {
+  .shopGallery :is(img, .shopShelves) {
     transition: none;
   }
 }
